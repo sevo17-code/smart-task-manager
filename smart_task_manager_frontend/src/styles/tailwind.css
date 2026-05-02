@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #f3f8f6;
+  --paper: #ffffff;
+  --ink: #0f2c3a;
+  --muted: #4f6672;
+  --primary: #0b6d84;
+  --primary-deep: #08485a;
+  --danger: #b63f2d;
+  --border: #d6e2e8;
+  --pending: #9a6a00;
+  --progress: #0f6d89;
+  --completed: #226b45;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 10%, #c6e8ef 0%, transparent 42%),
+    radial-gradient(circle at 80% 0%, #f9d8b8 0%, transparent 36%),
+    var(--bg);
+}
+
+a {
+  color: var(--primary-deep);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.nav-shell {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--primary-deep);
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  background: #d9eef3;
+}
+
+.user-pill {
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: #e9f4f7;
+  font-size: 0.9rem;
+}
+
+.main-shell {
+  width: min(1200px, 96%);
+  margin: 1.2rem auto 2rem;
+}
+
+.page-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.page-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 10px 25px rgba(13, 57, 74, 0.08);
+}
+
+.page-card h1,
+.page-card h2,
+.page-card h3 {
+  margin-top: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.auth-card {
+  width: min(460px, 100%);
+  margin: 2rem auto;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.form-inline {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.62rem 0.72rem;
+  font: inherit;
+  background: #fff;
+}
+
+.textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.62rem 0.88rem;
+  font: inherit;
+  font-weight: 600;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.button-secondary {
+  background: var(--primary-deep);
+}
+
+.button-danger {
+  background: var(--danger);
+}
+
+.button-ghost {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink);
+}
+
+.muted-text {
+  color: var(--muted);
+}
+
+.error-text {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.filters-row {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.task-board {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.board-column {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.8rem;
+}
+
+.task-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.task-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: #fff;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.task-card-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.task-description {
+  margin: 0;
+  color: var(--muted);
+}
+
+.task-meta {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.task-actions {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.status-chip {
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background: #f7e4bf;
+  color: var(--pending);
+}
+
+.status-in_progress {
+  background: #cdeaf2;
+  color: var(--progress);
+}
+
+.status-completed {
+  background: #d4eddd;
+  color: var(--completed);
+}
+
+.category-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.category-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .task-actions {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+*.sqlite3
+smart_task_manager.db
+.env
+.venv/
+.npm-cache/
+node_modules/
+build/
+dist/
+.env.local
+full_tree_clean.txt
+index.html
